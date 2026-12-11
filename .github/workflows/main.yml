@@ -13,6 +13,17 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Configure BuildBuddy
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          if [[ -n "$BUILDBUDDY_API_KEY" ]]; then
+            printf '\n%s\n' \
+              'build --config=buildbuddy' \
+              "build --remote_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" \
+              "build --bes_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" >> .bazelrc
+          fi
       - run: USE_BAZEL_VERSION=8.x bazelisk test //tests/...
       - run: USE_BAZEL_VERSION=9.x bazelisk test //tests/...
       - run: bazelisk test //...
@@ -23,6 +34,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Configure BuildBuddy
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          if [[ -n "$BUILDBUDDY_API_KEY" ]]; then
+            printf '\n%s\n' \
+              'build --config=buildbuddy' \
+              "build --remote_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" \
+              "build --bes_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" >> .bazelrc
+          fi
       - run: USE_BAZEL_VERSION=8.x bazelisk test //tests/...
       - run: USE_BAZEL_VERSION=9.x bazelisk test //tests/...
       - run: bazelisk test //...
@@ -33,6 +55,17 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Configure BuildBuddy
+        shell: bash
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+        run: |
+          if [[ -n "$BUILDBUDDY_API_KEY" ]]; then
+            printf '\n%s\n' \
+              'build --config=buildbuddy' \
+              "build --remote_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" \
+              "build --bes_header=x-buildbuddy-api-key=$BUILDBUDDY_API_KEY" >> .bazelrc
+          fi
       - run: bazelisk test //tests/...
       - run: bazelisk test //tests/...
         env:
