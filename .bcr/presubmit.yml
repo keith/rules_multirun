@@ -1,5 +1,5 @@
 matrix:
-  platform: ["macos", "ubuntu2204", "windows"]
+  platform: ["macos", "ubuntu2404", "windows"]
   bazel: ["6.x", "7.x", "8.x", "9.x", "rolling"]
 
 tasks:
